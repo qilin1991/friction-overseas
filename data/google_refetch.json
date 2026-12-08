@@ -1,15 +1,6 @@
 [
  {
   "article_id": 0,
-  "gurl": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9GV29jckhlOEI2ZTJ3Q292ZE0zV3gzamluWWxoYTVBNzdrTl9FUGgtZ0tXT2RxSkhHaGxwb1FlRTVCb0d5THJGSkxYa3o4OE51eWdieUdGbzdtNEVkam5DWHYtQ1N0NXlWWVdB?oc=5",
-  "real_url": "https://www.tyrepress.com/2020/08/textar-grows-brake-range/",
-  "text": "Textar grows brake range Date: 10th August 2020 Author: Chris Anthony Comments: 0 TMD Friction has extended its wide range of brake pads for the European commercial vehicle (CV) market (Photo: TMD Friction) TMD Friction, through its Textar brand, has extended its wide range of brake pads for the European commercial vehicle (CV) market, introducing Brake Pad Set 2921101, which fits a Kögel Trax Trailer application. Since the company recognises that optimum braking can is achieved with brake pads tailored to the brake disc, the company also stocks the corresponding Brake Disc 93192700 to complement the new addition. Textar brakes are precision engineered to offer maximum safety, performance and comfort. The Textar brake pad range is manufactured in strict accordance to OE tolerances and meets the latest ECE R90-requirements. CV operators can find the products in the revamped online catalogue system Brakebook, which allows customers to create printable catalogues tailored to their individual requirements and in the desired formats. Alongside the web-based version, the online catalogue is available via a free mobile app, which gives CV operators and distributors an optimised version of Brakebook, available for both Apple and Android phones. Like its web-based equivalent, the app shows images of brake product, enabling users to easily compare the measurements of a vehicle’s pads or linings to the phone’s reference. Related news: Borg & Beck makes British truck racing debut Brake ‘disappointed’ with planned HGV speed limit increase A maturing industry New Textar brake pad for DAF applications Comments Comments closed Share this entry Share on Facebook Share on X Share on WhatsApp Share on LinkedIn Share on Reddit Per E-Mail teilen",
-  "ok": true,
-  "stage": "L2",
-  "err": null
- },
- {
-  "article_id": 0,
   "gurl": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOTXY2aER4UmRJNGZ0UGdpZFktbTBmUEllamFqWXpjb3pXb3BLUmxmUjBzUWwtdF92OXUzMGJrZjB0c1dJbnhWWXdKc01VNTlOakdVOE1HcW0yN1FMVG1zbDBUT0dpbmxUV1pIemJ2NXBtNGVWMmRza1p6ampxenhWN1pNdlVqRnpyWWc?oc=5",
   "real_url": "https://thebrakereport.com/don-reliable-braking-solutions-for-commercial-vehicles/",
   "text": "",
@@ -61,6 +52,15 @@
   "ok": false,
   "stage": "L2",
   "err": "http403"
+ },
+ {
+  "article_id": 0,
+  "gurl": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9GV29jckhlOEI2ZTJ3Q292ZE0zV3gzamluWWxoYTVBNzdrTl9FUGgtZ0tXT2RxSkhHaGxwb1FlRTVCb0d5THJGSkxYa3o4OE51eWdieUdGbzdtNEVkam5DWHYtQ1N0NXlWWVdB?oc=5",
+  "real_url": "https://www.tyrepress.com/2020/08/textar-grows-brake-range/",
+  "text": "Textar grows brake range Date: 10th August 2020 Author: Chris Anthony Comments: 0 TMD Friction has extended its wide range of brake pads for the European commercial vehicle (CV) market (Photo: TMD Friction) TMD Friction, through its Textar brand, has extended its wide range of brake pads for the European commercial vehicle (CV) market, introducing Brake Pad Set 2921101, which fits a Kögel Trax Trailer application. Since the company recognises that optimum braking can is achieved with brake pads tailored to the brake disc, the company also stocks the corresponding Brake Disc 93192700 to complement the new addition. Textar brakes are precision engineered to offer maximum safety, performance and comfort. The Textar brake pad range is manufactured in strict accordance to OE tolerances and meets the latest ECE R90-requirements. CV operators can find the products in the revamped online catalogue system Brakebook, which allows customers to create printable catalogues tailored to their individual requirements and in the desired formats. Alongside the web-based version, the online catalogue is available via a free mobile app, which gives CV operators and distributors an optimised version of Brakebook, available for both Apple and Android phones. Like its web-based equivalent, the app shows images of brake product, enabling users to easily compare the measurements of a vehicle’s pads or linings to the phone’s reference. Related news: Borg & Beck makes British truck racing debut Brake ‘disappointed’ with planned HGV speed limit increase A maturing industry New Textar brake pad for DAF applications Comments Comments closed Share this entry Share on Facebook Share on X Share on WhatsApp Share on LinkedIn Share on Reddit Per E-Mail teilen",
+  "ok": true,
+  "stage": "L2",
+  "err": null
  },
  {
   "article_id": 0,
