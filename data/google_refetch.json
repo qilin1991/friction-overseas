@@ -1,15 +1,6 @@
 [
  {
   "article_id": 0,
-  "gurl": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOTXY2aER4UmRJNGZ0UGdpZFktbTBmUEllamFqWXpjb3pXb3BLUmxmUjBzUWwtdF92OXUzMGJrZjB0c1dJbnhWWXdKc01VNTlOakdVOE1HcW0yN1FMVG1zbDBUT0dpbmxUV1pIemJ2NXBtNGVWMmRza1p6ampxenhWN1pNdlVqRnpyWWc?oc=5",
-  "real_url": "https://thebrakereport.com/don-reliable-braking-solutions-for-commercial-vehicles/",
-  "text": "",
-  "ok": false,
-  "stage": "L2",
-  "err": "http403"
- },
- {
-  "article_id": 0,
   "gurl": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQakZYM3ktMzVqcW9LT0VEb2pPZUhqSEphcWJtU0FrV3EwR1pERWZpeEFtOTI0RTlxUmFwa1JPZ2twbXhIYUNlNW9ZSy1Mdm5JMDFoVzFvOVI0VnpxRzFxLUJSVGxReXdQcUdmNF9HOUVpRnJrOTE5Tk9FUWRXVkx3eFNzbzZyYWc2c1RYam5aUWplV3FFbDB5X2dWYl9qS0U3eExtTkVJLTF3WmxPOTRGSE9Zd0NOOFpmb2ZOWjVsamgxbEJKVThMYlF3?oc=5",
   "real_url": null,
   "text": "",
@@ -21,6 +12,15 @@
   "article_id": 0,
   "gurl": "https://news.google.com/rss/articles/CBMickFVX3lxTFBzczNiUFdHSlNkRU5FZV8yaEtoWjZFRnFLOGg3clIzTDVFcDZfcllNYlR6M183R1NIN21kSFkxTm05bDhLazNyVE5WLVlfUlZZdDJCQmw0b0lsQTJIRmNRV1dXMnVMNDZCVGpoWjlJcHNSZw?oc=5",
   "real_url": "https://thebrakereport.com/galfer-earns-ece-r90-for-brake-discs/",
+  "text": "",
+  "ok": false,
+  "stage": "L2",
+  "err": "http403"
+ },
+ {
+  "article_id": 0,
+  "gurl": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOTXY2aER4UmRJNGZ0UGdpZFktbTBmUEllamFqWXpjb3pXb3BLUmxmUjBzUWwtdF92OXUzMGJrZjB0c1dJbnhWWXdKc01VNTlOakdVOE1HcW0yN1FMVG1zbDBUT0dpbmxUV1pIemJ2NXBtNGVWMmRza1p6ampxenhWN1pNdlVqRnpyWWc?oc=5",
+  "real_url": "https://thebrakereport.com/don-reliable-braking-solutions-for-commercial-vehicles/",
   "text": "",
   "ok": false,
   "stage": "L2",
@@ -46,6 +46,15 @@
  },
  {
   "article_id": 0,
+  "gurl": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQM1pLWndIbUsyNEJRd0JXU2NGTHRnNmV6RkMzVUdYNUJHZTVmUnlMbDluQnRMcFZibmRIU0pwUUFINW91RUNyc21vTG91ZUpLN19sY1RLd3hNa2s2TEZ5VXFEd25LcXlxRTFSdUtVaEpwbFZjRDl3cmM4T2VodEJGMkx2Q3VfcTFZNEx1ZVhUNnJzQXRNSzZCeFh0elV0TDg?oc=5",
+  "real_url": "https://www.tyrepress.com/2016/09/eicher-r90-compliant-brake-discs-now-in-stock-at-euro-car-parts/",
+  "text": "Eicher R90-compliant brake discs now in stock at Euro Car Parts Date: 26th September 2016 Author: Andrew Bogie Comments: 0 More than half of ECP’s Eicher brake disc stock is R90 compliant, a month ahead of its introduction Car parts distributor Euro Car Parts (ECP), says more than half of its Eicher brake disc stock is already R90 compliant, well ahead of the legislation coming into force. Brake pads and shoes have had to conform to European regulation ECE R90 for years. It is a sign of quality which means that the performance of a replacement part is pinned to that of the factory-fitted original. From 1 November, passenger car and light commercial vehicle (LCV) brake discs and drums sold in Europe will also have to comply. Martin Gray, chief executive officer of ECP, said: “From November, both our trade customers and consumers buying in-store or on eurocarparts.com can be confident our brake discs and drums will be fully R90 compliant. R90 is important because you often cannot tell just by looking at a part if it is up to standard. It is something consumers should be aware of and something garages should be proud to talk about. “Getting ready for R90 has been a two-year project. We have been working behind the scenes with our key suppliers – Brembo, Eicher and Pagid – and building up our stocks since July. We are ahead of the game at this stage, with over half the Eicher discs on our shelves already compliant. From September, this process will really ramp up across all brands. “The debate about what Brexit might mean for R90 is a moot point for us, because Eicher is now being distributed throughout Europe. As Pagid and Brembo are both European companies, they will follow suit with the R90 requirements. Euro Car Parts customers can therefore rest assured that all our discs and drums will continue to meet the standard even if UK law no longer requires it. Personally, I expect us to stay in line with these European regulations, but that is yet to be decided.” Related news: Bosch Worldwide Chief Visits Euro Car Parts QH Brake Discs now supplied as singles Tarox’s extreme brake testing protocol Brake Engineering launches coloured calipers range Comments Comments closed Share this entry Share on Facebook Share on X Share on WhatsApp Share on LinkedIn Share on Reddit Per E-Mail teilen",
+  "ok": true,
+  "stage": "L2",
+  "err": null
+ },
+ {
+  "article_id": 0,
   "gurl": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5FMmlzU19DbHVuVnE0ZXB5WXdIelZZSzZ0Y2MwaXBRalh6bVRfTG5zdzdXVEtaU28tX1VLY0Y1aXA5S1pTTzhlemNlS201V0w0eHlPZC1FbDRnWHBGaEw1bHB5QnYxUGRSVUtCbnpOM1lrWldGXzdwZG8wS3E?oc=5",
   "real_url": "https://thebrakereport.com/euro-7-brake-emissions-aftermarket-borg-beck/",
   "text": "",
@@ -55,9 +64,9 @@
  },
  {
   "article_id": 0,
-  "gurl": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQM1pLWndIbUsyNEJRd0JXU2NGTHRnNmV6RkMzVUdYNUJHZTVmUnlMbDluQnRMcFZibmRIU0pwUUFINW91RUNyc21vTG91ZUpLN19sY1RLd3hNa2s2TEZ5VXFEd25LcXlxRTFSdUtVaEpwbFZjRDl3cmM4T2VodEJGMkx2Q3VfcTFZNEx1ZVhUNnJzQXRNSzZCeFh0elV0TDg?oc=5",
-  "real_url": "https://www.tyrepress.com/2016/09/eicher-r90-compliant-brake-discs-now-in-stock-at-euro-car-parts/",
-  "text": "Eicher R90-compliant brake discs now in stock at Euro Car Parts Date: 26th September 2016 Author: Andrew Bogie Comments: 0 More than half of ECP’s Eicher brake disc stock is R90 compliant, a month ahead of its introduction Car parts distributor Euro Car Parts (ECP), says more than half of its Eicher brake disc stock is already R90 compliant, well ahead of the legislation coming into force. Brake pads and shoes have had to conform to European regulation ECE R90 for years. It is a sign of quality which means that the performance of a replacement part is pinned to that of the factory-fitted original. From 1 November, passenger car and light commercial vehicle (LCV) brake discs and drums sold in Europe will also have to comply. Martin Gray, chief executive officer of ECP, said: “From November, both our trade customers and consumers buying in-store or on eurocarparts.com can be confident our brake discs and drums will be fully R90 compliant. R90 is important because you often cannot tell just by looking at a part if it is up to standard. It is something consumers should be aware of and something garages should be proud to talk about. “Getting ready for R90 has been a two-year project. We have been working behind the scenes with our key suppliers – Brembo, Eicher and Pagid – and building up our stocks since July. We are ahead of the game at this stage, with over half the Eicher discs on our shelves already compliant. From September, this process will really ramp up across all brands. “The debate about what Brexit might mean for R90 is a moot point for us, because Eicher is now being distributed throughout Europe. As Pagid and Brembo are both European companies, they will follow suit with the R90 requirements. Euro Car Parts customers can therefore rest assured that all our discs and drums will continue to meet the standard even if UK law no longer requires it. Personally, I expect us to stay in line with these European regulations, but that is yet to be decided.” Related news: Bosch Worldwide Chief Visits Euro Car Parts QH Brake Discs now supplied as singles Tarox’s extreme brake testing protocol Brake Engineering launches coloured calipers range Comments Comments closed Share this entry Share on Facebook Share on X Share on WhatsApp Share on LinkedIn Share on Reddit Per E-Mail teilen",
+  "gurl": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9GV29jckhlOEI2ZTJ3Q292ZE0zV3gzamluWWxoYTVBNzdrTl9FUGgtZ0tXT2RxSkhHaGxwb1FlRTVCb0d5THJGSkxYa3o4OE51eWdieUdGbzdtNEVkam5DWHYtQ1N0NXlWWVdB?oc=5",
+  "real_url": "https://www.tyrepress.com/2020/08/textar-grows-brake-range/",
+  "text": "Textar grows brake range Date: 10th August 2020 Author: Chris Anthony Comments: 0 TMD Friction has extended its wide range of brake pads for the European commercial vehicle (CV) market (Photo: TMD Friction) TMD Friction, through its Textar brand, has extended its wide range of brake pads for the European commercial vehicle (CV) market, introducing Brake Pad Set 2921101, which fits a Kögel Trax Trailer application. Since the company recognises that optimum braking can is achieved with brake pads tailored to the brake disc, the company also stocks the corresponding Brake Disc 93192700 to complement the new addition. Textar brakes are precision engineered to offer maximum safety, performance and comfort. The Textar brake pad range is manufactured in strict accordance to OE tolerances and meets the latest ECE R90-requirements. CV operators can find the products in the revamped online catalogue system Brakebook, which allows customers to create printable catalogues tailored to their individual requirements and in the desired formats. Alongside the web-based version, the online catalogue is available via a free mobile app, which gives CV operators and distributors an optimised version of Brakebook, available for both Apple and Android phones. Like its web-based equivalent, the app shows images of brake product, enabling users to easily compare the measurements of a vehicle’s pads or linings to the phone’s reference. Related news: Borg & Beck makes British truck racing debut Brake ‘disappointed’ with planned HGV speed limit increase A maturing industry New Textar brake pad for DAF applications Comments Comments closed Share this entry Share on Facebook Share on X Share on WhatsApp Share on LinkedIn Share on Reddit Per E-Mail teilen",
   "ok": true,
   "stage": "L2",
   "err": null
