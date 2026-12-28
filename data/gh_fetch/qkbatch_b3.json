@@ -1,0 +1,55 @@
+{
+ "job": "b3",
+ "stats": {
+  "ok": 3,
+  "nomatch": 0,
+  "pdf_fail": 0,
+  "err": 5,
+  "avg_kb": 206
+ },
+ "trace": [
+  {
+   "pid": 1091,
+   "r": "exc",
+   "n": "HTTPError: HTTP Error 502: Bad Gateway"
+  },
+  {
+   "pid": 1094,
+   "r": "exc",
+   "n": "HTTPError: HTTP Error 502: Bad Gateway"
+  },
+  {
+   "pid": 1097,
+   "r": "exc",
+   "n": "HTTPError: HTTP Error 524: <none>"
+  },
+  {
+   "pid": 1102,
+   "r": "ok",
+   "tid": "8320197",
+   "bytes": 202245
+  },
+  {
+   "pid": 1103,
+   "r": "exc",
+   "n": "HTTPError: HTTP Error 502: Bad Gateway"
+  },
+  {
+   "pid": 1104,
+   "r": "ok",
+   "tid": "8451582",
+   "bytes": 218733
+  },
+  {
+   "pid": 1111,
+   "r": "exc",
+   "n": "HTTPError: HTTP Error 524: <none>"
+  },
+  {
+   "pid": 1112,
+   "r": "ok",
+   "tid": "8057155",
+   "bytes": 210877
+  }
+ ]
+}
