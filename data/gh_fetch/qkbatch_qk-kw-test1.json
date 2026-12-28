@@ -1,0 +1,13 @@
+{
+ "job": "qk-kw-test1",
+ "stats": {
+  "ok": 0,
+  "nomatch": 0,
+  "pdf_fail": 0,
+  "err": 20,
+  "skip_exist": 0,
+  "keyword": "小学语文",
+  "avg_kb": 0
+ },
+ "trace": []
+}
