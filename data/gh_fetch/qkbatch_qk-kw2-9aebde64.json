@@ -1,0 +1,26 @@
+{
+ "job": "qk-kw2-9aebde64",
+ "stats": {
+  "ok": 2,
+  "nomatch": 0,
+  "pdf_fail": 0,
+  "err": 0,
+  "skip_exist": 198,
+  "keyword": "文言文",
+  "avg_kb": 174
+ },
+ "trace": [
+  {
+   "title": "轻松走进文言文",
+   "r": "ok",
+   "tid": "2675732",
+   "bytes": 210068
+  },
+  {
+   "title": "文言文阅读（一）",
+   "r": "ok",
+   "tid": "518701",
+   "bytes": 145852
+  }
+ ]
+}
