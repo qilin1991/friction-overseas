@@ -26,6 +26,8 @@ import urllib.parse
 import urllib.request
 
 VPS = os.environ.get("QK_VPS", "").rstrip("/")
+# 多个端点用逗号分隔：优先 CF 域名，失败自动回落 IP 直连（绕过 CF 回源 120s/502）
+VPS_LIST = [u.strip().rstrip("/") for u in (os.environ.get("QK_VPS_LIST") or VPS).split(",") if u.strip()]
 JOB = os.environ.get("QK_JOB", "ga")
 N = int(os.environ.get("QK_N", "25"))
 GAP = float(os.environ.get("QK_GAP", "3.5"))
@@ -107,31 +109,46 @@ def pick(row, items, min_sim=0.92):
 
 # ---------------------------------------------------------------- HTTP
 def api(path, payload=None, timeout=120):
-    url = VPS + path
     data = None
     headers = {"Authorization": "Bearer " + TOKEN,
                "Accept": "application/json", "User-Agent": "qk-batch"}
     if payload is not None:
         data = json.dumps(payload).encode("utf-8")
         headers["Content-Type"] = "application/json"
-    rq = urllib.request.Request(url, data=data, headers=headers,
-                                method="POST" if data is not None else "GET")
-    with urllib.request.urlopen(rq, timeout=timeout) as r:
-        return json.loads(r.read().decode("utf-8"))
+    last = None
+    for base in (VPS_LIST or [VPS]):
+        try:
+            rq = urllib.request.Request(base + path, data=data, headers=headers,
+                                        method="POST" if data is not None else "GET")
+            with urllib.request.urlopen(rq, timeout=timeout) as r:
+                return json.loads(r.read().decode("utf-8"))
+        except Exception as e:
+            last = "%s @ %s" % (type(e).__name__, base.split("//")[-1][:24])
+            print("  api fail %s %s" % (path, last))
+            continue
+    raise RuntimeError("all endpoints failed %s: %s" % (path, last))
 
 
 def api_put_raw(pid, title, tid, body, timeout=180):
-    """原始 PDF 直传（无 base64 膨胀、不经 JSON 解析）。"""
+    """原始 PDF 直传（无 base64 膨胀、不经 JSON 解析）。多端点自动切换。"""
     from urllib.parse import quote
     q = "pid=%d&title=%s&tid=%s" % (pid, quote(title or ""), quote(str(tid or "")))
-    rq = urllib.request.Request(
-        VPS + "/put?" + q, data=body,
-        headers={"Authorization": "Bearer " + TOKEN,
-                 "Content-Type": "application/pdf",
-                 "Accept": "application/json", "User-Agent": "qk-batch"},
-        method="POST")
-    with urllib.request.urlopen(rq, timeout=timeout) as r:
-        return json.loads(r.read().decode("utf-8"))
+    last = None
+    for base in (VPS_LIST or [VPS]):
+        try:
+            rq = urllib.request.Request(
+                base + "/put?" + q, data=body,
+                headers={"Authorization": "Bearer " + TOKEN,
+                         "Content-Type": "application/pdf",
+                         "Accept": "application/json", "User-Agent": "qk-batch"},
+                method="POST")
+            with urllib.request.urlopen(rq, timeout=timeout) as r:
+                return json.loads(r.read().decode("utf-8"))
+        except Exception as e:
+            last = "%s @ %s" % (type(e).__name__, base.split("//")[-1][:24])
+            print("  put endpoint fail: %s" % last)
+            continue
+    raise RuntimeError("all endpoints failed: %s" % last)
 
 
 # ---------------------------------------------------------------- 主流程
