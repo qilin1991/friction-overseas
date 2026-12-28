@@ -1,0 +1,56 @@
+name: qk-browser
+
+# 期刊网挑战页浏览器实测：Playwright + 去自动化特征 + 真实点击「确认」。
+# 结果 commit 到 data/gh_fetch/<key>.json。
+on:
+  workflow_dispatch:
+    inputs:
+      key:
+        description: '结果 key'
+        required: true
+        type: string
+      url:
+        description: '首页'
+        required: false
+        default: 'https://www.qikanchina.com/'
+        type: string
+      pdf:
+        description: 'PDF URL'
+        required: false
+        default: ''
+        type: string
+      detail:
+        description: '详情页 URL（PDF 的 Referer）'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: qk-browser-${{ github.event.inputs.key }}
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: install playwright
+        run: |
+          pip install --quiet playwright
+          playwright install --with-deps chromium
+      - name: run
+        env:
+          QK_KEY: ${{ github.event.inputs.key }}
+          QK_URL: ${{ github.event.inputs.url }}
+          QK_PDF: ${{ github.event.inputs.pdf }}
+          QK_DETAIL: ${{ github.event.inputs.detail }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: python3 scripts/qk_browser.py
