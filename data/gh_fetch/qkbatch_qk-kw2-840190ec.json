@@ -1,0 +1,13 @@
+{
+ "job": "qk-kw2-840190ec",
+ "stats": {
+  "ok": 0,
+  "nomatch": 0,
+  "pdf_fail": 0,
+  "err": 0,
+  "skip_exist": 200,
+  "keyword": "语文要素",
+  "avg_kb": 0
+ },
+ "trace": []
+}
