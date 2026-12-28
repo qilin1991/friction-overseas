@@ -25,10 +25,7 @@ import urllib.request
 KEY = os.environ["QK_KEY"]
 URL = os.environ.get("QK_URL", "https://www.qikanchina.com/")
 PDF = os.environ.get("QK_PDF", "")
-COOKIE_VAL = os.environ.get(
-    "QK_GUID1",
-    "a2ad587df801236d50ed7193b2562536cac34a8eeb184442bdf3c5ace6b828ed",
-)
+COOKIE_VAL = os.environ.get("QK_GUID1", "")  # 留空则自动从挑战页提取
 TOKEN = os.environ["GH_TOKEN"]
 REPO = os.environ.get("GH_REPO", "qilin1991/friction-overseas")
 
@@ -83,6 +80,7 @@ def probe(name, url, cookie=None, referer=None):
         "title": title_of(raw),
         "head": raw[:12].decode("latin-1", "ignore"),
         "sha1": hashlib.sha1(raw).hexdigest()[:16],
+        "_raw": raw,
     }
     print("  [%s] status=%s bytes=%s title=%s head=%r" % (
         name, st, len(raw), out["title"], out["head"]))
@@ -95,8 +93,18 @@ def main():
     print("probe1: 无 cookie 首页")
     res["probe1"] = probe("naked_home", URL)
 
+    # 「安全访问确认」页里的 _guid1 是服务端每次随机生成的（不是硬编码常量），
+    # 必须从同一次响应里抓出来再带回去，且要同一出口 IP。
+    guid = COOKIE_VAL
+    if not guid:
+        m = re.search(r"_guid1=([0-9a-fA-F]{16,})",
+                      (res["probe1"].get("_raw") or b"").decode("utf-8", "ignore"))
+        guid = m.group(1) if m else ""
+    res["guid1"] = (guid[:12] + "…") if guid else ""
+    print("guid1 =", res["guid1"])
+
     print("probe2: 带 _guid1 cookie 首页")
-    res["probe2"] = probe("cookie_home", URL, cookie="_guid1=" + COOKIE_VAL,
+    res["probe2"] = probe("cookie_home", URL, cookie="_guid1=" + guid,
                           referer="https://www.qikanchina.com/")
 
     if PDF:
@@ -110,6 +118,10 @@ def main():
         and "安全访问确认" not in (res["probe2"]["title"] or "")
         and (not PDF or res["probe3"].get("head", "").startswith("%PDF"))
     )
+
+    for v in res.values():
+        if isinstance(v, dict):
+            v.pop("_raw", None)
 
     out_path = "data/gh_fetch/%s.json" % KEY
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
