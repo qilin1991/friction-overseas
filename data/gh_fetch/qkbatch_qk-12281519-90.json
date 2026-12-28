@@ -1,0 +1,101 @@
+{
+ "job": "qk-12281519-90",
+ "stats": {
+  "ok": 10,
+  "nomatch": 0,
+  "pdf_fail": 4,
+  "err": 1,
+  "avg_kb": 208
+ },
+ "trace": [
+  {
+   "pid": 1075,
+   "r": "ok",
+   "tid": "7911507",
+   "bytes": 227647
+  },
+  {
+   "pid": 1205,
+   "r": "ok",
+   "tid": "7718143",
+   "bytes": 218234
+  },
+  {
+   "pid": 17037,
+   "r": "ok",
+   "tid": "8070952",
+   "bytes": 207434
+  },
+  {
+   "pid": 17104,
+   "r": "ok",
+   "tid": "7743548",
+   "bytes": 203130
+  },
+  {
+   "pid": 17105,
+   "r": "ok",
+   "tid": "7815777",
+   "bytes": 216794
+  },
+  {
+   "pid": 17107,
+   "r": "ok",
+   "tid": "7887125",
+   "bytes": 207657
+  },
+  {
+   "pid": 17109,
+   "r": "ok",
+   "tid": "7983295",
+   "bytes": 223763
+  },
+  {
+   "pid": 17110,
+   "r": "ok",
+   "tid": "7639556",
+   "bytes": 208191
+  },
+  {
+   "pid": 17111,
+   "r": "ok",
+   "tid": "7797277",
+   "bytes": 210457
+  },
+  {
+   "pid": 17112,
+   "r": "ok",
+   "tid": "7741164",
+   "bytes": 210772
+  },
+  {
+   "pid": 17113,
+   "r": "pdf_fail",
+   "tid": "7892994",
+   "n": "status=429 bytes=30"
+  },
+  {
+   "pid": 17114,
+   "r": "exc",
+   "n": "TimeoutError: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.qikanchina.com/search/lw?q=%E5%B0%8F%E5%AD"
+  },
+  {
+   "pid": 17115,
+   "r": "pdf_fail",
+   "tid": "8104670",
+   "n": "status=429 bytes=30"
+  },
+  {
+   "pid": 17118,
+   "r": "pdf_fail",
+   "tid": "1763705",
+   "n": "status=429 bytes=30"
+  },
+  {
+   "pid": 17120,
+   "r": "pdf_fail",
+   "tid": "8032030",
+   "n": "status=429 bytes=30"
+  }
+ ]
+}
