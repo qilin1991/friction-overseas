@@ -1,0 +1,101 @@
+{
+ "job": "qk-12281541-97",
+ "stats": {
+  "ok": 10,
+  "nomatch": 0,
+  "pdf_fail": 4,
+  "err": 1,
+  "avg_kb": 216
+ },
+ "trace": [
+  {
+   "pid": 1075,
+   "r": "ok",
+   "tid": "7911507",
+   "bytes": 226349
+  },
+  {
+   "pid": 1205,
+   "r": "ok",
+   "tid": "7718143",
+   "bytes": 220748
+  },
+  {
+   "pid": 1210,
+   "r": "ok",
+   "tid": "7626149",
+   "bytes": 217530
+  },
+  {
+   "pid": 17100,
+   "r": "ok",
+   "tid": "7801780",
+   "bytes": 231378
+  },
+  {
+   "pid": 17101,
+   "r": "exc",
+   "n": "TimeoutError: APIRequestContext.get: Timeout 90000ms exceeded.\nCall log:\n  - → GET https://www.qikanchina.com/thesis/pdf/7798676?actio"
+  },
+  {
+   "pid": 17109,
+   "r": "ok",
+   "tid": "7983295",
+   "bytes": 225525
+  },
+  {
+   "pid": 17110,
+   "r": "ok",
+   "tid": "7639556",
+   "bytes": 208074
+  },
+  {
+   "pid": 17111,
+   "r": "ok",
+   "tid": "7797277",
+   "bytes": 211482
+  },
+  {
+   "pid": 17112,
+   "r": "ok",
+   "tid": "7741164",
+   "bytes": 209830
+  },
+  {
+   "pid": 17115,
+   "r": "ok",
+   "tid": "8104670",
+   "bytes": 215128
+  },
+  {
+   "pid": 17132,
+   "r": "ok",
+   "tid": "9459072",
+   "bytes": 247279
+  },
+  {
+   "pid": 17134,
+   "r": "pdf_fail",
+   "tid": "7489266",
+   "n": "status=429 bytes=30"
+  },
+  {
+   "pid": 17135,
+   "r": "pdf_fail",
+   "tid": "7709174",
+   "n": "status=429 bytes=30"
+  },
+  {
+   "pid": 17136,
+   "r": "pdf_fail",
+   "tid": "7471744",
+   "n": "status=429 bytes=30"
+  },
+  {
+   "pid": 17146,
+   "r": "pdf_fail",
+   "tid": "4981760",
+   "n": "status=429 bytes=30"
+  }
+ ]
+}
