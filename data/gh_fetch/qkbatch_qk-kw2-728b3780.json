@@ -1,0 +1,20 @@
+{
+ "job": "qk-kw2-728b3780",
+ "stats": {
+  "ok": 1,
+  "nomatch": 0,
+  "pdf_fail": 0,
+  "err": 0,
+  "skip_exist": 199,
+  "keyword": "作文教学",
+  "avg_kb": 200
+ },
+ "trace": [
+  {
+   "title": "浅析作文教学",
+   "r": "ok",
+   "tid": "2311863",
+   "bytes": 204926
+  }
+ ]
+}
