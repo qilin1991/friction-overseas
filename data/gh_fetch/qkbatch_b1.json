@@ -1,0 +1,10 @@
+{
+ "job": "b1",
+ "stats": {
+  "ok": 0,
+  "nomatch": 0,
+  "pdf_fail": 0,
+  "err": 3,
+  "avg_kb": 0
+ }
+}
