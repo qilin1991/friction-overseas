@@ -1,0 +1,103 @@
+{
+ "job": "qk-12290421-548",
+ "stats": {
+  "ok": 10,
+  "nomatch": 0,
+  "pdf_fail": 4,
+  "err": 1,
+  "skip_exist": 0,
+  "keyword": "",
+  "avg_kb": 190
+ },
+ "trace": [
+  {
+   "pid": 11269,
+   "r": "ok",
+   "tid": "4563688",
+   "bytes": 198337
+  },
+  {
+   "pid": 11270,
+   "r": "ok",
+   "tid": "5576117",
+   "bytes": 213864
+  },
+  {
+   "pid": 11271,
+   "r": "ok",
+   "tid": "4583118",
+   "bytes": 203873
+  },
+  {
+   "pid": 11285,
+   "r": "ok",
+   "tid": "5536389",
+   "bytes": 205557
+  },
+  {
+   "pid": 11299,
+   "r": "ok",
+   "tid": "4757376",
+   "bytes": 195977
+  },
+  {
+   "pid": 11301,
+   "r": "ok",
+   "tid": "4657013",
+   "bytes": 213378
+  },
+  {
+   "pid": 11303,
+   "r": "ok",
+   "tid": "466301",
+   "bytes": 145987
+  },
+  {
+   "pid": 11304,
+   "r": "ok",
+   "tid": "5248415",
+   "bytes": 218273
+  },
+  {
+   "pid": 11305,
+   "r": "ok",
+   "tid": "4564623",
+   "bytes": 207703
+  },
+  {
+   "pid": 11306,
+   "r": "ok",
+   "tid": "529213",
+   "bytes": 145213
+  },
+  {
+   "pid": 11307,
+   "r": "exc",
+   "n": "TimeoutError: APIRequestContext.get: Timeout 90000ms exceeded.\nCall log:\n  - → GET https://www.qikanchina.com/thesis/pdf/5119104?actio"
+  },
+  {
+   "pid": 11308,
+   "r": "pdf_fail",
+   "tid": "4788751",
+   "n": "status=429 bytes=30"
+  },
+  {
+   "pid": 11309,
+   "r": "pdf_fail",
+   "tid": "4582495",
+   "n": "status=429 bytes=30"
+  },
+  {
+   "pid": 11310,
+   "r": "pdf_fail",
+   "tid": "1545077",
+   "n": "status=429 bytes=30"
+  },
+  {
+   "pid": 11311,
+   "r": "pdf_fail",
+   "tid": "4834549",
+   "n": "status=429 bytes=30"
+  }
+ ]
+}
