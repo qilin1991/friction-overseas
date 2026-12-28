@@ -1,0 +1,46 @@
+name: qk-probe
+
+# 期刊网（qikanchina）出口探针：验证「Actions 机房 IP + _guid1 cookie」能否绕过
+# 它的按 IP 封禁。结果 commit 到 data/gh_fetch/<key>.json，VPS 用 contents API 读。
+on:
+  workflow_dispatch:
+    inputs:
+      key:
+        description: '结果文件 key'
+        required: true
+        type: string
+      url:
+        description: '首页 URL'
+        required: false
+        default: 'https://www.qikanchina.com/'
+        type: string
+      pdf:
+        description: 'PDF URL（留空则只测首页）'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: qk-probe-${{ github.event.inputs.key }}
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: run probe
+        env:
+          QK_KEY: ${{ github.event.inputs.key }}
+          QK_URL: ${{ github.event.inputs.url }}
+          QK_PDF: ${{ github.event.inputs.pdf }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: python3 scripts/qk_fetch.py
