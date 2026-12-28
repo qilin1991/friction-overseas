@@ -181,6 +181,7 @@ def main():
             return 0
 
         stats = {"ok": 0, "nomatch": 0, "pdf_fail": 0, "err": 0, "sizes": []}
+        trace = []
         for i, row in enumerate(items, 1):
             pid = row["pid"]
             try:
@@ -202,6 +203,7 @@ def main():
                     api("/mark", {"pid": pid, "status": "nomatch",
                                   "note": "items=%d" % len(cands)})
                     stats["nomatch"] += 1
+                    trace.append({"pid": pid, "r": "nomatch", "n": "items=%d" % len(cands)})
                     print("[%d/%d] nomatch items=%d %s" % (i, len(items), len(cands), row["title"][:30]))
                     time.sleep(GAP)
                     continue
@@ -217,6 +219,8 @@ def main():
                                   "note": "pdf status=%s bytes=%d tid=%s"
                                           % (r.status, len(body), cand["tid"])})
                     print("[%d/%d] pdf_fail %s %d" % (i, len(items), r.status, len(body)))
+                    trace.append({"pid": pid, "r": "pdf_fail", "tid": cand["tid"],
+                                  "n": "status=%s bytes=%d" % (r.status, len(body))})
                     time.sleep(GAP)
                     continue
 
@@ -228,14 +232,18 @@ def main():
                 if res.get("ok"):
                     stats["ok"] += 1
                     stats["sizes"].append(len(body))
+                    trace.append({"pid": pid, "r": "ok", "tid": cand["tid"], "bytes": len(body)})
                     print("[%d/%d] OK pid=%s %dB sim-cand=%s"
                           % (i, len(items), pid, len(body), cand["title"][:24]))
                 else:
                     stats["err"] += 1
+                    trace.append({"pid": pid, "r": "put_fail", "tid": cand["tid"],
+                                  "n": str(res.get("err"))[:120]})
                     print("[%d/%d] put fail %s" % (i, len(items), res.get("err")))
                 time.sleep(GAP)
             except Exception as e:
                 stats["err"] += 1
+                trace.append({"pid": pid, "r": "exc", "n": "%s: %s" % (type(e).__name__, str(e)[:120])})
                 print("[%d/%d] EXC %s: %s" % (i, len(items), type(e).__name__, str(e)[:120]))
                 time.sleep(3)
 
@@ -249,7 +257,7 @@ def main():
     try:
         os.makedirs(os.path.dirname(out), exist_ok=True)
         open(out, "w", encoding="utf-8").write(json.dumps(
-            {"job": JOB, "stats": stats}, ensure_ascii=False, indent=1))
+            {"job": JOB, "stats": stats, "trace": trace}, ensure_ascii=False, indent=1))
         if TOKEN:
             api_put = "https://api.github.com/repos/%s/contents/%s" % (REPO, out)
             sha = ""
