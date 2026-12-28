@@ -1,0 +1,35 @@
+{
+ "key": "qkp1",
+ "ok": true,
+ "probe1": {
+  "name": "naked_home",
+  "url": "https://www.qikanchina.com/",
+  "status": 200,
+  "ctype": "text/html; charset=UTF-8",
+  "bytes": 1833,
+  "title": "安全访问确认",
+  "head": "<!DOCTYPE ht",
+  "sha1": "816bc0d21f3acbcb"
+ },
+ "probe2": {
+  "name": "cookie_home",
+  "url": "https://www.qikanchina.com/",
+  "status": 200,
+  "ctype": "text/html; charset=UTF-8",
+  "bytes": 1833,
+  "title": "安全访问确认",
+  "head": "<!DOCTYPE ht",
+  "sha1": "a307df056ff9a0dc"
+ },
+ "probe3": {
+  "name": "pdf",
+  "url": "https://www.qikanchina.com/thesis/pdf/8690941?action=view",
+  "status": 200,
+  "ctype": "text/html; charset=UTF-8",
+  "bytes": 1833,
+  "title": "安全访问确认",
+  "head": "<!DOCTYPE ht",
+  "sha1": "ffaf320c467ba472"
+ },
+ "passed": false
+}
