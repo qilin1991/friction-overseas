@@ -31,6 +31,8 @@ VPS_LIST = [u.strip().rstrip("/") for u in (os.environ.get("QK_VPS_LIST") or VPS
 JOB = os.environ.get("QK_JOB", "ga")
 N = int(os.environ.get("QK_N", "25"))
 GAP = float(os.environ.get("QK_GAP", "3.5"))
+# 关键词模式：设置后不用 /queue 领 pid，而是用关键词搜期刊网新论文
+KEYWORD = os.environ.get("QK_KEYWORD", "").strip()
 TOKEN = os.environ.get("GH_TOKEN", "")
 REPO = os.environ.get("GH_REPO", "qilin1991/friction-overseas")
 
@@ -129,10 +131,13 @@ def api(path, payload=None, timeout=120):
     raise RuntimeError("all endpoints failed %s: %s" % (path, last))
 
 
-def api_put_raw(pid, title, tid, body, timeout=180):
-    """原始 PDF 直传（无 base64 膨胀、不经 JSON 解析）。多端点自动切换。"""
+def api_put_raw(pid, title, tid, body, authors="", journal="", date="", source="qikanchina", timeout=180):
+    """原始 PDF 直传（无 base64 膨胀、不经 JSON 解析）。多端点自动切换。
+    pid=0 表示新论文，VPS 侧自动插入 paper 表。"""
     from urllib.parse import quote
-    q = "pid=%d&title=%s&tid=%s" % (pid, quote(title or ""), quote(str(tid or "")))
+    q = ("pid=%d&title=%s&tid=%s&authors=%s&journal=%s&date=%s&source=%s"
+         % (pid, quote(title or ""), quote(str(tid or "")),
+            quote(authors or ""), quote(journal or ""), quote(date or ""), quote(source or "")))
     last = None
     for base in (VPS_LIST or [VPS]):
         try:
@@ -149,6 +154,27 @@ def api_put_raw(pid, title, tid, body, timeout=180):
             print("  put endpoint fail: %s" % last)
             continue
     raise RuntimeError("all endpoints failed: %s" % last)
+
+
+def api_check(title, timeout=30):
+    """检查库里是否已有该标题。返回 True=已有。"""
+    from urllib.parse import quote
+    last = None
+    for base in (VPS_LIST or [VPS]):
+        try:
+            rq = urllib.request.Request(
+                base + "/check?title=" + quote(title or ""),
+                headers={"Authorization": "Bearer " + TOKEN,
+                         "Accept": "application/json", "User-Agent": "qk-batch"},
+                method="GET")
+            with urllib.request.urlopen(rq, timeout=timeout) as r:
+                d = json.loads(r.read().decode("utf-8"))
+                return d.get("exists", False)
+        except Exception as e:
+            last = "%s @ %s" % (type(e).__name__, base.split("//")[-1][:24])
+            print("  check fail: %s" % last)
+            continue
+    raise RuntimeError("all check endpoints failed: %s" % last)
 
 
 # ---------------------------------------------------------------- 主流程
@@ -199,6 +225,118 @@ def main():
             return 1
         print("gate passed:", page.title())
 
+        stats = {"ok": 0, "nomatch": 0, "pdf_fail": 0, "err": 0, "sizes": [],
+                 "skip_exist": 0, "keyword": KEYWORD}
+        trace = []
+
+        if KEYWORD:
+            # ===== 关键词模式：用关键词搜期刊网新论文 =====
+            print("KEYWORD mode: %s" % KEYWORD)
+            page.goto("https://www.qikanchina.com/search/lw?q=%s&t=0"
+                      % urllib.parse.quote(KEYWORD), wait_until="domcontentloaded",
+                      timeout=60000)
+            page.wait_for_timeout(1200)
+            if "安全访问确认" in (page.title() or ""):
+                if not pass_gate():
+                    print("gate lost in keyword mode")
+                    browser.close()
+                    return 1
+                page.goto("https://www.qikanchina.com/search/lw?q=%s&t=0"
+                          % urllib.parse.quote(KEYWORD), wait_until="domcontentloaded",
+                          timeout=60000)
+                page.wait_for_timeout(1200)
+            cands = parse_items(page.content())
+            print("keyword search: %d items" % len(cands))
+
+            for i, cand in enumerate(cands, 1):
+                title = cand["title"]
+                if not title:
+                    continue
+                try:
+                    if api_check(title):
+                        stats["skip_exist"] += 1
+                        print("[%d/%d] skip(exists) %s" % (i, len(cands), title[:30]))
+                        time.sleep(GAP)
+                        continue
+
+                    pdf_url = "https://www.qikanchina.com/thesis/pdf/%s?action=view" % cand["tid"]
+                    detail = "https://www.qikanchina.com/thesis/detail/%s" % cand["tid"]
+                    r = ctx.request.get(pdf_url, headers={
+                        "Referer": detail, "Accept": "application/pdf,*/*"}, timeout=90000)
+                    body = r.body()
+                    if r.status != 200 or not body.startswith(b"%PDF") or len(body) < 30000:
+                        stats["pdf_fail"] += 1
+                        print("[%d/%d] pdf_fail %s %d %s" % (i, len(cands), r.status, len(body), title[:30]))
+                        trace.append({"title": title, "r": "pdf_fail", "tid": cand["tid"]})
+                        time.sleep(GAP)
+                        continue
+
+                    res = {}
+                    last_err = ""
+                    for attempt in range(3):
+                        try:
+                            res = api_put_raw(0, title, cand["tid"], body,
+                                             authors=cand.get("authors", ""),
+                                             journal=cand.get("journal", ""),
+                                             date=cand.get("date", ""))
+                            if res.get("ok"):
+                                break
+                            last_err = str(res.get("err"))[:120]
+                        except Exception as e:
+                            last_err = "%s: %s" % (type(e).__name__, str(e)[:100])
+                        trace.append({"title": title, "r": "put_retry%d" % attempt, "n": last_err})
+                        print("[%d/%d] put retry%d %s" % (i, len(cands), attempt, last_err))
+                        time.sleep(6 * (attempt + 1))
+                    if res.get("ok"):
+                        stats["ok"] += 1
+                        stats["sizes"].append(len(body))
+                        print("[%d/%d] OK(new) %dB %s" % (i, len(cands), len(body), title[:30]))
+                        trace.append({"title": title, "r": "ok", "tid": cand["tid"], "bytes": len(body)})
+                    else:
+                        stats["err"] += 1
+                        print("[%d/%d] put fail %s" % (i, len(cands), res.get("err")))
+                        trace.append({"title": title, "r": "put_fail", "n": str(res.get("err"))[:120]})
+                    time.sleep(GAP)
+                except Exception as e:
+                    stats["err"] += 1
+                    print("[%d/%d] EXC %s: %s" % (i, len(cands), type(e).__name__, str(e)[:120]))
+                    time.sleep(3)
+
+            browser.close()
+            sizes = stats.pop("sizes")
+            stats["avg_kb"] = round(sum(sizes) / len(sizes) / 1024) if sizes else 0
+            print("SUMMARY", json.dumps(stats, ensure_ascii=False))
+            out = "data/gh_fetch/qkbatch_%s.json" % JOB
+            try:
+                os.makedirs(os.path.dirname(out), exist_ok=True)
+                open(out, "w", encoding="utf-8").write(json.dumps(
+                    {"job": JOB, "stats": stats, "trace": trace}, ensure_ascii=False, indent=1))
+                if TOKEN:
+                    api_put = "https://api.github.com/repos/%s/contents/%s" % (REPO, out)
+                    sha = ""
+                    try:
+                        rq = urllib.request.Request(api_put, headers={
+                            "Authorization": "Bearer " + TOKEN,
+                            "Accept": "application/vnd.github+json", "User-Agent": "qk-batch"})
+                        with urllib.request.urlopen(rq, timeout=30) as r:
+                            sha = json.loads(r.read().decode()).get("sha", "")
+                    except Exception:
+                        pass
+                    payload = {"message": "qk keyword %s %s" % (JOB, json.dumps(stats)),
+                               "content": base64.b64encode(open(out, "rb").read()).decode()}
+                    if sha:
+                        payload["sha"] = sha
+                    rq = urllib.request.Request(api_put, data=json.dumps(payload).encode(), headers={
+                        "Authorization": "Bearer " + TOKEN,
+                        "Accept": "application/vnd.github+json",
+                        "Content-Type": "application/json", "User-Agent": "qk-batch"}, method="PUT")
+                    with urllib.request.urlopen(rq, timeout=60) as r:
+                        print("committed", r.status)
+            except Exception as e:
+                print("commit result failed:", e)
+            return 0
+
+        # ===== 队列模式：从 /queue 领 pid 补已有条目 =====
         try:
             q = api("/queue?n=%d&job=%s" % (N, JOB))
         except Exception as e:
@@ -210,9 +348,6 @@ def main():
         if not items:
             browser.close()
             return 0
-
-        stats = {"ok": 0, "nomatch": 0, "pdf_fail": 0, "err": 0, "sizes": []}
-        trace = []
         for i, row in enumerate(items, 1):
             pid = row["pid"]
             try:
