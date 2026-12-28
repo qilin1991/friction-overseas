@@ -46,6 +46,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
           QK_VPS: ${{ vars.QK_VPS || 'https://ciciqilin.top/qkapi' }}
+          QK_VPS_LIST: ${{ vars.QK_VPS_LIST || 'https://ciciqilin.top/qkapi,http://146.56.250.224/qkapi' }}
           QK_JOB: ${{ github.event.inputs.job }}
           QK_N: ${{ github.event.inputs.n }}
           QK_GAP: ${{ github.event.inputs.gap }}
