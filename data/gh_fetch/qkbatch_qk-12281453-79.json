@@ -1,0 +1,108 @@
+{
+ "job": "qk-12281453-79",
+ "stats": {
+  "ok": 10,
+  "nomatch": 0,
+  "pdf_fail": 5,
+  "err": 0,
+  "avg_kb": 211
+ },
+ "trace": [
+  {
+   "pid": 1075,
+   "r": "ok",
+   "tid": "7911507",
+   "bytes": 227624
+  },
+  {
+   "pid": 1205,
+   "r": "ok",
+   "tid": "7718143",
+   "bytes": 218631
+  },
+  {
+   "pid": 11100,
+   "r": "ok",
+   "tid": "7792927",
+   "bytes": 208584
+  },
+  {
+   "pid": 17037,
+   "r": "ok",
+   "tid": "8070952",
+   "bytes": 206213
+  },
+  {
+   "pid": 17038,
+   "r": "ok",
+   "tid": "8724323",
+   "bytes": 253806
+  },
+  {
+   "pid": 17082,
+   "r": "ok",
+   "tid": "8829079",
+   "bytes": 220695
+  },
+  {
+   "pid": 17084,
+   "r": "ok",
+   "tid": "7883053",
+   "bytes": 220266
+  },
+  {
+   "pid": 17085,
+   "r": "ok",
+   "tid": "9653418",
+   "bytes": 196404
+  },
+  {
+   "pid": 17086,
+   "r": "put_retry0",
+   "n": "RuntimeError: all endpoints failed: TimeoutError @ 146.56.250.224/qkapi",
+   "bytes": 193849
+  },
+  {
+   "pid": 17086,
+   "r": "ok",
+   "tid": "8636144",
+   "bytes": 193849
+  },
+  {
+   "pid": 17087,
+   "r": "ok",
+   "tid": "4354225",
+   "bytes": 219558
+  },
+  {
+   "pid": 17088,
+   "r": "pdf_fail",
+   "tid": "7859116",
+   "n": "status=429 bytes=30"
+  },
+  {
+   "pid": 17089,
+   "r": "pdf_fail",
+   "tid": "6902953",
+   "n": "status=429 bytes=30"
+  },
+  {
+   "pid": 17095,
+   "r": "pdf_fail",
+   "tid": "8374738",
+   "n": "status=429 bytes=30"
+  },
+  {
+   "pid": 17096,
+   "r": "pdf_fail",
+   "tid": "7864807",
+   "n": "status=429 bytes=30"
+  },
+  {
+   "pid": 17097,
+   "r": "pdf_fail",
+   "tid": "7556274",
+   "n": "status=429 bytes=30"
+  }
+ ]
+}
