@@ -1,0 +1,52 @@
+name: qk-batch
+
+# 期刊网批量下载：GA 机房 IP + Playwright 过挑战页 → 落库到 VPS。
+# 单次跑一批（QK_N 篇），可并发触发多个 job（不同 IP、不同租约）。
+on:
+  workflow_dispatch:
+    inputs:
+      job:
+        description: '批次标识'
+        required: true
+        type: string
+      n:
+        description: '本次下载篇数'
+        required: false
+        default: '25'
+        type: string
+      gap:
+        description: '请求间隔秒'
+        required: false
+        default: '3.5'
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: qk-batch-${{ github.event.inputs.job }}
+  cancel-in-progress: false
+
+jobs:
+  batch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+      - name: install playwright
+        run: |
+          pip install --quiet playwright
+          playwright install --with-deps chromium
+      - name: run
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          QK_VPS: ${{ vars.QK_VPS || 'https://ciciqilin.top/qkapi' }}
+          QK_JOB: ${{ github.event.inputs.job }}
+          QK_N: ${{ github.event.inputs.n }}
+          QK_GAP: ${{ github.event.inputs.gap }}
+        run: python3 scripts/qk_batch.py
