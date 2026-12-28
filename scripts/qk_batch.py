@@ -120,6 +120,20 @@ def api(path, payload=None, timeout=120):
         return json.loads(r.read().decode("utf-8"))
 
 
+def api_put_raw(pid, title, tid, body, timeout=180):
+    """原始 PDF 直传（无 base64 膨胀、不经 JSON 解析）。"""
+    from urllib.parse import quote
+    q = "pid=%d&title=%s&tid=%s" % (pid, quote(title or ""), quote(str(tid or "")))
+    rq = urllib.request.Request(
+        VPS + "/put?" + q, data=body,
+        headers={"Authorization": "Bearer " + TOKEN,
+                 "Content-Type": "application/pdf",
+                 "Accept": "application/json", "User-Agent": "qk-batch"},
+        method="POST")
+    with urllib.request.urlopen(rq, timeout=timeout) as r:
+        return json.loads(r.read().decode("utf-8"))
+
+
 # ---------------------------------------------------------------- 主流程
 def main():
     if not VPS:
@@ -224,11 +238,20 @@ def main():
                     time.sleep(GAP)
                     continue
 
-                res = api("/put", {
-                    "pid": pid, "title": row["title"], "tid": cand["tid"],
-                    "sha1": hashlib.sha1(body).hexdigest()[:16],
-                    "pdf": base64.b64encode(body).decode(),
-                }, timeout=600)
+                res = {}
+                last_err = ""
+                for attempt in range(3):
+                    try:
+                        res = api_put_raw(pid, row["title"], cand["tid"], body)
+                        if res.get("ok"):
+                            break
+                        last_err = str(res.get("err"))[:120]
+                    except Exception as e:
+                        last_err = "%s: %s" % (type(e).__name__, str(e)[:100])
+                    trace.append({"pid": pid, "r": "put_retry%d" % attempt,
+                                  "n": last_err, "bytes": len(body)})
+                    print("[%d/%d] put retry%d %s" % (i, len(items), attempt, last_err))
+                    time.sleep(6 * (attempt + 1))
                 if res.get("ok"):
                     stats["ok"] += 1
                     stats["sizes"].append(len(body))
