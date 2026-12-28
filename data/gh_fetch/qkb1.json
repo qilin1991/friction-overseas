@@ -1,0 +1,20 @@
+{
+ "key": "qkb1",
+ "ok": true,
+ "title_before": "安全访问确认",
+ "msg": "",
+ "title_after": "期刊网-期刊论文查询检索",
+ "cookies": {
+  "_identity_sid": "iedj8u9brcbk…",
+  "_guid1": "f46cb21ee273…",
+  "__jsluid_s": "956fd15eefd1…"
+ },
+ "has_guid1": true,
+ "pdf": {
+  "status": 200,
+  "ctype": "application/pdf",
+  "bytes": 236467,
+  "head": "%PDF-1.4",
+  "sha1": "148a17142ceecc1e"
+ }
+}
