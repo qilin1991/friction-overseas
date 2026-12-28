@@ -2,6 +2,7 @@ name: qk-batch
 
 # 期刊网批量下载：GA 机房 IP + Playwright 过挑战页 → 落库到 VPS。
 # 单次跑一批（QK_N 篇），可并发触发多个 job（不同 IP、不同租约）。
+# QK_KEYWORD 设置后进入关键词模式：搜期刊网新论文，库里没有的自动入库。
 on:
   workflow_dispatch:
     inputs:
@@ -18,6 +19,11 @@ on:
         description: '请求间隔秒'
         required: false
         default: '3.5'
+        type: string
+      keyword:
+        description: '关键词模式（可选）：设置后搜期刊网新论文而非补已有条目'
+        required: false
+        default: ''
         type: string
 
 permissions:
@@ -50,4 +56,5 @@ jobs:
           QK_JOB: ${{ github.event.inputs.job }}
           QK_N: ${{ github.event.inputs.n }}
           QK_GAP: ${{ github.event.inputs.gap }}
+          QK_KEYWORD: ${{ github.event.inputs.keyword }}
         run: python3 scripts/qk_batch.py
