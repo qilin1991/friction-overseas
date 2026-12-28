@@ -1,0 +1,105 @@
+{
+ "job": "qk-12281303-57",
+ "stats": {
+  "ok": 10,
+  "nomatch": 3,
+  "pdf_fail": 2,
+  "err": 0,
+  "avg_kb": 214
+ },
+ "trace": [
+  {
+   "pid": 1075,
+   "r": "ok",
+   "tid": "7911507",
+   "bytes": 226789
+  },
+  {
+   "pid": 1328,
+   "r": "ok",
+   "tid": "5263701",
+   "bytes": 209533
+  },
+  {
+   "pid": 11101,
+   "r": "ok",
+   "tid": "8207735",
+   "bytes": 208262
+  },
+  {
+   "pid": 11113,
+   "r": "put_retry0",
+   "n": "RuntimeError: all endpoints failed: HTTPError @ 146.56.250.224/qkapi",
+   "bytes": 211263
+  },
+  {
+   "pid": 11113,
+   "r": "ok",
+   "tid": "8085009",
+   "bytes": 211263
+  },
+  {
+   "pid": 11114,
+   "r": "ok",
+   "tid": "9144568",
+   "bytes": 215946
+  },
+  {
+   "pid": 11115,
+   "r": "ok",
+   "tid": "7538497",
+   "bytes": 212067
+  },
+  {
+   "pid": 11118,
+   "r": "nomatch",
+   "n": "items=20"
+  },
+  {
+   "pid": 17035,
+   "r": "ok",
+   "tid": "7671699",
+   "bytes": 227677
+  },
+  {
+   "pid": 17036,
+   "r": "ok",
+   "tid": "8239965",
+   "bytes": 217257
+  },
+  {
+   "pid": 17037,
+   "r": "ok",
+   "tid": "8070952",
+   "bytes": 208605
+  },
+  {
+   "pid": 17038,
+   "r": "ok",
+   "tid": "8724323",
+   "bytes": 253406
+  },
+  {
+   "pid": 17039,
+   "r": "nomatch",
+   "n": "items=20"
+  },
+  {
+   "pid": 17040,
+   "r": "pdf_fail",
+   "tid": "7722055",
+   "n": "status=429 bytes=30"
+  },
+  {
+   "pid": 17041,
+   "r": "nomatch",
+   "n": "items=20"
+  },
+  {
+   "pid": 17042,
+   "r": "pdf_fail",
+   "tid": "7917444",
+   "n": "status=429 bytes=30"
+  }
+ ]
+}
