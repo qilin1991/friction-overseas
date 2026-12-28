@@ -230,23 +230,31 @@ def main():
         trace = []
 
         if KEYWORD:
-            # ===== 关键词模式：用关键词搜期刊网新论文 =====
+            # ===== 关键词模式：用关键词搜期刊网新论文（自动翻页）=====
             print("KEYWORD mode: %s" % KEYWORD)
-            page.goto("https://www.qikanchina.com/search/lw?q=%s&t=0"
-                      % urllib.parse.quote(KEYWORD), wait_until="domcontentloaded",
-                      timeout=60000)
-            page.wait_for_timeout(1200)
-            if "安全访问确认" in (page.title() or ""):
-                if not pass_gate():
-                    print("gate lost in keyword mode")
-                    browser.close()
-                    return 1
-                page.goto("https://www.qikanchina.com/search/lw?q=%s&t=0"
-                          % urllib.parse.quote(KEYWORD), wait_until="domcontentloaded",
-                          timeout=60000)
+            all_cands = []
+            for pg in range(1, 11):  # 最多翻 10 页
+                url = "https://www.qikanchina.com/search/lw?q=%s&t=0" % urllib.parse.quote(KEYWORD)
+                if pg > 1:
+                    url += "&page=%d" % pg
+                page.goto(url, wait_until="domcontentloaded", timeout=60000)
                 page.wait_for_timeout(1200)
-            cands = parse_items(page.content())
-            print("keyword search: %d items" % len(cands))
+                if "安全访问确认" in (page.title() or ""):
+                    if not pass_gate():
+                        print("gate lost at page %d" % pg)
+                        break
+                    page.goto(url, wait_until="domcontentloaded", timeout=60000)
+                    page.wait_for_timeout(1200)
+                cands = parse_items(page.content())
+                print("  page %d: %d items" % (pg, len(cands)))
+                if not cands:
+                    break
+                all_cands.extend(cands)
+                if len(cands) < 10:  # 最后一页
+                    break
+                time.sleep(1)
+            cands = all_cands
+            print("keyword search total: %d items" % len(cands))
 
             for i, cand in enumerate(cands, 1):
                 title = cand["title"]
