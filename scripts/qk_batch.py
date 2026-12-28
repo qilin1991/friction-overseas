@@ -1,0 +1,280 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""期刊网批量下载器（GitHub Actions 出口）。
+
+qkb1 探针已证明：Playwright + 去自动化 + 真实点击能过「安全访问确认」，
+机房 IP 也能拿到 %PDF 真全文。这一版把它做成批量：
+
+    1. GET  VPS /qkapi/queue  领一批待下载论文（带租约）
+    2. 浏览器里搜标题 → 挑候选（标题相似度 + 作者/刊名/年份加权）
+    3. 取 /thesis/pdf/<tid>?action=view → 校验 %PDF + 体积
+    4. POST VPS /qkapi/put   落库（夸克 + 小米 + WPS + yuwen.db）
+    5. 搜不到就 POST /qkapi/mark nomatch
+
+用法（workflow 内）：
+    QK_VPS=https://ciciqilin.top/qkapi QK_JOB=ga-<n> QK_N=25 python3 scripts/qk_batch.py
+"""
+
+import base64
+import hashlib
+import json
+import os
+import re
+import sys
+import time
+import urllib.parse
+import urllib.request
+
+VPS = os.environ.get("QK_VPS", "").rstrip("/")
+JOB = os.environ.get("QK_JOB", "ga")
+N = int(os.environ.get("QK_N", "25"))
+GAP = float(os.environ.get("QK_GAP", "3.5"))
+TOKEN = os.environ.get("GH_TOKEN", "")
+REPO = os.environ.get("GH_REPO", "qilin1991/friction-overseas")
+
+UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+      "(KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36")
+
+STEALTH = (
+    "Object.defineProperty(navigator,'webdriver',{get:()=>undefined});"
+    "Object.defineProperty(navigator,'plugins',{get:()=>[1,2,3,4,5]});"
+    "Object.defineProperty(navigator,'languages',{get:()=>['zh-CN','zh','en']});"
+    "window.chrome={runtime:{}}; "
+)
+
+PUNCT_RE = re.compile(
+    r"[\s\u3000·•\-—–－_~～`!！@#\$%^&*()（）\[\]【】{}｛｝\\|/、，,。\.：:；;？?'\"“”‘’《》〈〉<>「」『』…]+"
+)
+
+
+def norm_title(s):
+    import html
+    s = html.unescape(s or "")
+    s = s.lower().replace("期刊网", "")
+    return PUNCT_RE.sub("", s)
+
+
+def title_sim(a, b):
+    import difflib
+    na, nb = norm_title(a), norm_title(b)
+    if not na or not nb:
+        return 0.0
+    if na == nb:
+        return 1.0
+    return difflib.SequenceMatcher(None, na, nb).ratio()
+
+
+def parse_items(h):
+    import html
+    items = []
+    for blk in re.split(r'<div class="clearfix list-item">', h)[1:]:
+        m = re.search(r'href="/thesis/detail/(\d+)"', blk)
+        if not m:
+            continue
+        mt = re.search(r'class="high_light"[^>]*href="/thesis/detail/\d+"[^>]*title="([^"]*)"', blk)
+        ma = re.search(r"作者：(.*?)</li>", blk, re.S)
+        md = re.search(r"发表时间：(\d{4}-\d{2}-\d{2})", blk)
+        mj = re.search(r"出处：<a[^>]*>《?([^<]*)》?</a>", blk)
+        items.append({
+            "tid": m.group(1),
+            "title": html.unescape(mt.group(1)).strip() if mt else "",
+            "authors": re.sub(r"\s+", " ", html.unescape(
+                re.sub(r"<[^>]+>", "", ma.group(1)))).strip() if ma else "",
+            "date": md.group(1) if md else "",
+            "journal": html.unescape(mj.group(1)).strip("《》") if mj else "",
+        })
+    return items
+
+
+def pick(row, items, min_sim=0.92):
+    best, best_sc = None, 0.0
+    for it in items[:10]:
+        sim = title_sim(row["title"], it["title"])
+        if sim < min_sim:
+            continue
+        sc = sim
+        if it.get("journal") and row.get("journal") and \
+                norm_title(it["journal"])[:6] in norm_title(row["journal"]):
+            sc += 0.05
+        if it.get("date") and row.get("published") and it["date"][:4] == row["published"][:4]:
+            sc += 0.02
+        if sim == 1.0:
+            sc += 0.05
+        if sc > best_sc:
+            best_sc, best = sc, it
+    return best
+
+
+# ---------------------------------------------------------------- HTTP
+def api(path, payload=None, timeout=120):
+    url = VPS + path
+    data = None
+    headers = {"Authorization": "Bearer " + TOKEN,
+               "Accept": "application/json", "User-Agent": "qk-batch"}
+    if payload is not None:
+        data = json.dumps(payload).encode("utf-8")
+        headers["Content-Type"] = "application/json"
+    rq = urllib.request.Request(url, data=data, headers=headers,
+                                method="POST" if data is not None else "GET")
+    with urllib.request.urlopen(rq, timeout=timeout) as r:
+        return json.loads(r.read().decode("utf-8"))
+
+
+# ---------------------------------------------------------------- 主流程
+def main():
+    if not VPS:
+        print("QK_VPS not set")
+        return 2
+    from playwright.sync_api import sync_playwright
+
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(
+            headless=True,
+            args=["--disable-blink-features=AutomationControlled",
+                  "--no-sandbox", "--disable-dev-shm-usage"])
+        ctx = browser.new_context(
+            user_agent=UA, locale="zh-CN",
+            viewport={"width": 1366, "height": 900},
+            timezone_id="Asia/Shanghai")
+        ctx.add_init_script(STEALTH)
+        page = ctx.new_page()
+
+        def pass_gate():
+            page.goto("https://www.qikanchina.com/", wait_until="domcontentloaded", timeout=60000)
+            page.wait_for_timeout(1200)
+            if "安全访问确认" in (page.title() or ""):
+                page.mouse.move(320, 260)
+                page.mouse.move(683, 470, steps=15)
+                page.wait_for_timeout(350)
+                box = page.locator("#btn").bounding_box()
+                if box:
+                    cx, cy = box["x"] + box["width"] / 2, box["y"] + box["height"] / 2
+                    page.mouse.move(cx, cy, steps=8)
+                    page.wait_for_timeout(120)
+                    page.mouse.down()
+                    page.wait_for_timeout(70)
+                    page.mouse.up()
+                    page.wait_for_timeout(3000)
+                    try:
+                        page.wait_for_load_state("domcontentloaded", timeout=20000)
+                    except Exception:
+                        pass
+                    page.wait_for_timeout(1200)
+            return "安全访问确认" not in (page.title() or "")
+
+        if not pass_gate():
+            print("gate failed")
+            browser.close()
+            return 1
+        print("gate passed:", page.title())
+
+        try:
+            q = api("/queue?n=%d&job=%s" % (N, JOB))
+        except Exception as e:
+            print("queue error:", e)
+            browser.close()
+            return 1
+        items = q.get("items") or []
+        print("queue=%d" % len(items))
+        if not items:
+            browser.close()
+            return 0
+
+        stats = {"ok": 0, "nomatch": 0, "pdf_fail": 0, "err": 0, "sizes": []}
+        for i, row in enumerate(items, 1):
+            pid = row["pid"]
+            try:
+                page.goto("https://www.qikanchina.com/search/lw?q=%s&t=0"
+                          % urllib.parse.quote(row["title"]), wait_until="domcontentloaded",
+                          timeout=60000)
+                page.wait_for_timeout(900)
+                if "安全访问确认" in (page.title() or ""):
+                    if not pass_gate():
+                        print("[%d/%d] gate lost, abort" % (i, len(items)))
+                        break
+                    page.goto("https://www.qikanchina.com/search/lw?q=%s&t=0"
+                              % urllib.parse.quote(row["title"]), wait_until="domcontentloaded",
+                              timeout=60000)
+                    page.wait_for_timeout(900)
+                cands = parse_items(page.content())
+                cand = pick(row, cands)
+                if not cand:
+                    api("/mark", {"pid": pid, "status": "nomatch",
+                                  "note": "items=%d" % len(cands)})
+                    stats["nomatch"] += 1
+                    print("[%d/%d] nomatch items=%d %s" % (i, len(items), len(cands), row["title"][:30]))
+                    time.sleep(GAP)
+                    continue
+
+                pdf_url = "https://www.qikanchina.com/thesis/pdf/%s?action=view" % cand["tid"]
+                detail = "https://www.qikanchina.com/thesis/detail/%s" % cand["tid"]
+                r = ctx.request.get(pdf_url, headers={
+                    "Referer": detail, "Accept": "application/pdf,*/*"}, timeout=90000)
+                body = r.body()
+                if r.status != 200 or not body.startswith(b"%PDF") or len(body) < 30000:
+                    stats["pdf_fail"] += 1
+                    api("/mark", {"pid": pid, "status": "error",
+                                  "note": "pdf status=%s bytes=%d tid=%s"
+                                          % (r.status, len(body), cand["tid"])})
+                    print("[%d/%d] pdf_fail %s %d" % (i, len(items), r.status, len(body)))
+                    time.sleep(GAP)
+                    continue
+
+                res = api("/put", {
+                    "pid": pid, "title": row["title"], "tid": cand["tid"],
+                    "sha1": hashlib.sha1(body).hexdigest()[:16],
+                    "pdf": base64.b64encode(body).decode(),
+                }, timeout=600)
+                if res.get("ok"):
+                    stats["ok"] += 1
+                    stats["sizes"].append(len(body))
+                    print("[%d/%d] OK pid=%s %dB sim-cand=%s"
+                          % (i, len(items), pid, len(body), cand["title"][:24]))
+                else:
+                    stats["err"] += 1
+                    print("[%d/%d] put fail %s" % (i, len(items), res.get("err")))
+                time.sleep(GAP)
+            except Exception as e:
+                stats["err"] += 1
+                print("[%d/%d] EXC %s: %s" % (i, len(items), type(e).__name__, str(e)[:120]))
+                time.sleep(3)
+
+        browser.close()
+
+    sizes = stats.pop("sizes")
+    stats["avg_kb"] = round(sum(sizes) / len(sizes) / 1024) if sizes else 0
+    print("SUMMARY", json.dumps(stats, ensure_ascii=False))
+
+    out = "data/gh_fetch/qkbatch_%s.json" % JOB
+    try:
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        open(out, "w", encoding="utf-8").write(json.dumps(
+            {"job": JOB, "stats": stats}, ensure_ascii=False, indent=1))
+        if TOKEN:
+            api_put = "https://api.github.com/repos/%s/contents/%s" % (REPO, out)
+            sha = ""
+            try:
+                rq = urllib.request.Request(api_put, headers={
+                    "Authorization": "Bearer " + TOKEN,
+                    "Accept": "application/vnd.github+json", "User-Agent": "qk-batch"})
+                with urllib.request.urlopen(rq, timeout=30) as r:
+                    sha = json.loads(r.read().decode()).get("sha", "")
+            except Exception:
+                pass
+            payload = {"message": "qk batch %s %s" % (JOB, json.dumps(stats)),
+                       "content": base64.b64encode(open(out, "rb").read()).decode()}
+            if sha:
+                payload["sha"] = sha
+            rq = urllib.request.Request(api_put, data=json.dumps(payload).encode(), headers={
+                "Authorization": "Bearer " + TOKEN,
+                "Accept": "application/vnd.github+json",
+                "Content-Type": "application/json", "User-Agent": "qk-batch"}, method="PUT")
+            with urllib.request.urlopen(rq, timeout=60) as r:
+                print("committed", r.status)
+    except Exception as e:
+        print("commit result failed:", e)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
