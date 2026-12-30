@@ -1,8 +1,8 @@
 {
-  "probed_at": "2026-12-30T06:56:23.589542+00:00",
+  "probed_at": "2026-12-30T19:50:14.982643+00:00",
   "runner": {
-    "hostname": "runnervmee2he",
-    "egress_ip": "20.64.107.12"
+    "hostname": "ip-10-0-137-211",
+    "egress_ip": "3.42.157.192"
   },
   "results": [
     {
@@ -10,7 +10,7 @@
       "url": "https://www.counterman.com/",
       "kind": "CF企业级",
       "status": 200,
-      "bytes": 33428,
+      "bytes": 33445,
       "verdict": "OK",
       "ok": true
     },
@@ -28,7 +28,7 @@
       "url": "https://www.fleetowner.com/",
       "kind": "CF企业级",
       "status": 200,
-      "bytes": 58737,
+      "bytes": 58456,
       "verdict": "OK",
       "ok": true
     },
@@ -37,7 +37,7 @@
       "url": "https://www.ccjdigital.com/",
       "kind": "CF企业级",
       "status": 403,
-      "bytes": 2936,
+      "bytes": 2931,
       "verdict": "403 Forbidden",
       "ok": false
     },
@@ -46,7 +46,7 @@
       "url": "https://www.underhoodservice.com/",
       "kind": "CF企业级",
       "status": 200,
-      "bytes": 33235,
+      "bytes": 33114,
       "verdict": "OK",
       "ok": true
     },
@@ -55,7 +55,7 @@
       "url": "https://www.aftermarketnews.com/",
       "kind": "CF企业级",
       "status": 200,
-      "bytes": 37799,
+      "bytes": 37652,
       "verdict": "OK",
       "ok": true
     },
@@ -64,7 +64,7 @@
       "url": "https://www.tmdfriction.com/en/news",
       "kind": "CF企业级",
       "status": 403,
-      "bytes": 2946,
+      "bytes": 2938,
       "verdict": "403 Forbidden",
       "ok": false
     },
@@ -73,7 +73,7 @@
       "url": "https://unece.org/transport/vehicle-regulations",
       "kind": "CF企业级",
       "status": 403,
-      "bytes": 2881,
+      "bytes": 2875,
       "verdict": "403 Forbidden",
       "ok": false
     },
@@ -91,7 +91,7 @@
       "url": "https://worldwide.espacenet.com/",
       "kind": "CF企业级",
       "status": 403,
-      "bytes": 5386,
+      "bytes": 5384,
       "verdict": "Cloudflare 挑战",
       "ok": false
     },
@@ -100,7 +100,7 @@
       "url": "https://www.sae.org/news",
       "kind": "对标-应通",
       "status": 200,
-      "bytes": 3369,
+      "bytes": 15948,
       "verdict": "OK",
       "ok": true
     },
@@ -109,7 +109,7 @@
       "url": "https://www.epa.gov/newsreleases",
       "kind": "对标-应通",
       "status": 200,
-      "bytes": 14549,
+      "bytes": 14570,
       "verdict": "OK",
       "ok": true
     },
@@ -118,7 +118,7 @@
       "url": "https://www.bosch-presse.de/pressportal/de/en/",
       "kind": "对标-应通",
       "status": 200,
-      "bytes": 174512,
+      "bytes": 167677,
       "verdict": "OK",
       "ok": true
     }
@@ -132,7 +132,7 @@
     "waf_total": 10,
     "ctrl_ok": 3,
     "ctrl_total": 3,
-    "egress_ip": "20.64.107.12",
+    "egress_ip": "3.42.157.192",
     "verdict": "✅ WAF 组突破 4 个 —— Azure IP 有效，可以照此搭建采集",
     "waf_group_ok": 4,
     "waf_group_total": 10,
