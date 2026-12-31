@@ -1,0 +1,89 @@
+{
+ "job": "qk-01010040-147",
+ "stats": {
+  "ok": 0,
+  "nomatch": 14,
+  "pdf_fail": 0,
+  "err": 1,
+  "skip_exist": 0,
+  "keyword": "",
+  "avg_kb": 0
+ },
+ "trace": [
+  {
+   "pid": 139399,
+   "r": "nomatch",
+   "n": "items=20"
+  },
+  {
+   "pid": 139403,
+   "r": "nomatch",
+   "n": "items=20"
+  },
+  {
+   "pid": 139405,
+   "r": "nomatch",
+   "n": "items=20"
+  },
+  {
+   "pid": 139408,
+   "r": "nomatch",
+   "n": "items=20"
+  },
+  {
+   "pid": 139409,
+   "r": "nomatch",
+   "n": "items=20"
+  },
+  {
+   "pid": 139410,
+   "r": "nomatch",
+   "n": "items=20"
+  },
+  {
+   "pid": 139417,
+   "r": "nomatch",
+   "n": "items=20"
+  },
+  {
+   "pid": 139418,
+   "r": "nomatch",
+   "n": "items=20"
+  },
+  {
+   "pid": 139423,
+   "r": "nomatch",
+   "n": "items=20"
+  },
+  {
+   "pid": 139425,
+   "r": "nomatch",
+   "n": "items=20"
+  },
+  {
+   "pid": 140738,
+   "r": "nomatch",
+   "n": "items=20"
+  },
+  {
+   "pid": 140740,
+   "r": "exc",
+   "n": "TimeoutError: APIRequestContext.get: Timeout 90000ms exceeded.\nCall log:\n  - → GET https://www.qikanchina.com/thesis/pdf/7810582?actio"
+  },
+  {
+   "pid": 140741,
+   "r": "nomatch",
+   "n": "items=20"
+  },
+  {
+   "pid": 140742,
+   "r": "nomatch",
+   "n": "items=20"
+  },
+  {
+   "pid": 140743,
+   "r": "nomatch",
+   "n": "items=20"
+  }
+ ]
+}
