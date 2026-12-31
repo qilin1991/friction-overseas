@@ -1,0 +1,94 @@
+{
+ "job": "qk-12312355-118",
+ "stats": {
+  "ok": 5,
+  "nomatch": 9,
+  "pdf_fail": 0,
+  "err": 1,
+  "skip_exist": 0,
+  "keyword": "",
+  "avg_kb": 214
+ },
+ "trace": [
+  {
+   "pid": 137843,
+   "r": "nomatch",
+   "n": "items=20"
+  },
+  {
+   "pid": 137847,
+   "r": "nomatch",
+   "n": "items=20"
+  },
+  {
+   "pid": 137848,
+   "r": "nomatch",
+   "n": "items=20"
+  },
+  {
+   "pid": 137854,
+   "r": "nomatch",
+   "n": "items=20"
+  },
+  {
+   "pid": 137857,
+   "r": "nomatch",
+   "n": "items=20"
+  },
+  {
+   "pid": 137868,
+   "r": "nomatch",
+   "n": "items=20"
+  },
+  {
+   "pid": 137869,
+   "r": "ok",
+   "tid": "7423738",
+   "bytes": 237688
+  },
+  {
+   "pid": 137870,
+   "r": "nomatch",
+   "n": "items=20"
+  },
+  {
+   "pid": 137871,
+   "r": "nomatch",
+   "n": "items=20"
+  },
+  {
+   "pid": 137886,
+   "r": "ok",
+   "tid": "5507235",
+   "bytes": 200574
+  },
+  {
+   "pid": 137887,
+   "r": "ok",
+   "tid": "6834037",
+   "bytes": 232433
+  },
+  {
+   "pid": 137920,
+   "r": "exc",
+   "n": "TimeoutError: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.qikanchina.com/search/lw?q=%E5%B0%8F%E5%AD"
+  },
+  {
+   "pid": 137921,
+   "r": "nomatch",
+   "n": "items=20"
+  },
+  {
+   "pid": 137922,
+   "r": "ok",
+   "tid": "8110817",
+   "bytes": 203427
+  },
+  {
+   "pid": 137924,
+   "r": "ok",
+   "tid": "8200949",
+   "bytes": 222272
+  }
+ ]
+}
