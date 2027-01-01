@@ -1,0 +1,92 @@
+{
+ "job": "qk-01011309-611",
+ "stats": {
+  "ok": 3,
+  "nomatch": 12,
+  "pdf_fail": 0,
+  "err": 0,
+  "skip_exist": 0,
+  "keyword": "",
+  "avg_kb": 189
+ },
+ "trace": [
+  {
+   "pid": 148192,
+   "r": "nomatch",
+   "n": "items=20"
+  },
+  {
+   "pid": 148193,
+   "r": "nomatch",
+   "n": "items=20"
+  },
+  {
+   "pid": 148194,
+   "r": "nomatch",
+   "n": "items=20"
+  },
+  {
+   "pid": 148195,
+   "r": "ok",
+   "tid": "4844202",
+   "bytes": 222125
+  },
+  {
+   "pid": 148196,
+   "r": "nomatch",
+   "n": "items=20"
+  },
+  {
+   "pid": 148197,
+   "r": "nomatch",
+   "n": "items=20"
+  },
+  {
+   "pid": 148198,
+   "r": "ok",
+   "tid": "2146605",
+   "bytes": 146035
+  },
+  {
+   "pid": 148199,
+   "r": "nomatch",
+   "n": "items=20"
+  },
+  {
+   "pid": 148200,
+   "r": "nomatch",
+   "n": "items=20"
+  },
+  {
+   "pid": 148201,
+   "r": "nomatch",
+   "n": "items=20"
+  },
+  {
+   "pid": 148207,
+   "r": "ok",
+   "tid": "5615787",
+   "bytes": 212699
+  },
+  {
+   "pid": 148208,
+   "r": "nomatch",
+   "n": "items=20"
+  },
+  {
+   "pid": 148209,
+   "r": "nomatch",
+   "n": "items=20"
+  },
+  {
+   "pid": 148211,
+   "r": "nomatch",
+   "n": "items=20"
+  },
+  {
+   "pid": 148212,
+   "r": "nomatch",
+   "n": "items=20"
+  }
+ ]
+}
