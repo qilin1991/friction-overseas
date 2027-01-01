@@ -1,0 +1,101 @@
+{
+ "job": "qk-01011048-488",
+ "stats": {
+  "ok": 6,
+  "nomatch": 9,
+  "pdf_fail": 0,
+  "err": 0,
+  "skip_exist": 0,
+  "keyword": "",
+  "avg_kb": 207
+ },
+ "trace": [
+  {
+   "pid": 136271,
+   "r": "ok",
+   "tid": "6696519",
+   "bytes": 229375
+  },
+  {
+   "pid": 139967,
+   "r": "ok",
+   "tid": "7991547",
+   "bytes": 212579
+  },
+  {
+   "pid": 140075,
+   "r": "nomatch",
+   "n": "items=20"
+  },
+  {
+   "pid": 140076,
+   "r": "nomatch",
+   "n": "items=20"
+  },
+  {
+   "pid": 140080,
+   "r": "nomatch",
+   "n": "items=20"
+  },
+  {
+   "pid": 140081,
+   "r": "nomatch",
+   "n": "items=20"
+  },
+  {
+   "pid": 140082,
+   "r": "nomatch",
+   "n": "items=20"
+  },
+  {
+   "pid": 140083,
+   "r": "ok",
+   "tid": "8972229",
+   "bytes": 202130
+  },
+  {
+   "pid": 140084,
+   "r": "ok",
+   "tid": "5530876",
+   "bytes": 218156
+  },
+  {
+   "pid": 140085,
+   "r": "ok",
+   "tid": "8076405",
+   "bytes": 192252
+  },
+  {
+   "pid": 140087,
+   "r": "nomatch",
+   "n": "items=20"
+  },
+  {
+   "pid": 140091,
+   "r": "put_retry0",
+   "n": "RuntimeError: all endpoints failed: HTTPError @ 146.56.250.224/qkapi",
+   "bytes": 218922
+  },
+  {
+   "pid": 140091,
+   "r": "ok",
+   "tid": "5239391",
+   "bytes": 218922
+  },
+  {
+   "pid": 140094,
+   "r": "nomatch",
+   "n": "items=20"
+  },
+  {
+   "pid": 140097,
+   "r": "nomatch",
+   "n": "items=20"
+  },
+  {
+   "pid": 140098,
+   "r": "nomatch",
+   "n": "items=20"
+  }
+ ]
+}
